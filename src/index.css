@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+
+  /* ===== BACKGROUNDS ===== */
+
+  --bg-main: #111315;
+  --bg-sidebar: #181C20;
+  --bg-card: #20252B;
+  --bg-hover: #2A3038;
+
+  /* ===== BORDERS ===== */
+
+  --border: #343B45;
+
+  /* ===== TEXT ===== */
+
+  --text-primary: #F5F7FA;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+
+  /* ===== ACCENTS ===== */
+
+  --accent: #F4B942;
+  --accent-hover: #D89E27;
+
+  /* ===== STATUS ===== */
+
+  --success: #3FB950;
+  --warning: #F59E0B;
+  --danger: #E5484D;
+
+  /* ===== EXTRA ===== */
+
+  --shadow: rgba(0,0,0,.35);
+
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body,
+#root{
+
+  width:100%;
+  height:100%;
+
+  background:var(--bg-main);
+
+  color:var(--text-primary);
+
+  font-family:Inter, sans-serif;
+
+}
+
+body{
+
+  overflow:hidden;
+
+}
+
+.leaflet-container {
+  background: #1a2027;
+  font-family: Inter, sans-serif;
+}
+
+.leaflet-bar {
+  overflow: hidden;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .3) !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  border-bottom-color: var(--border) !important;
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(24, 28, 32, .8) !important;
+  color: var(--text-muted) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-secondary) !important;
+}
+
+
+.crime-popup h3 {
+  margin: 2px 0 10px;
+  font-size: 16px;
+}
+
+.crime-popup p {
+  margin: 5px 0;
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.crime-popup .crime-popup__type {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.crime-popup .crime-popup__description {
+  margin-top: 10px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 9px;
+}
+
