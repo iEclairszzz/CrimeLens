@@ -1,3 +1,5 @@
+// src/components/Network/CustomNode.jsx
+
 import { memo } from "react";
 import { Handle, Position } from "@xyflow/react";
 
@@ -55,101 +57,99 @@ function CustomNode({ data }) {
   const Icon = config.icon;
 
   return (
-    <>
+    <div
+      className={`
+        relative
+        w-56
+        overflow-hidden
+        rounded-xl
+        border
+        ${config.border}
+        bg-zinc-900
+        shadow-xl
+        transition-all
+        duration-200
+        hover:scale-105
+        hover:shadow-2xl
+      `}
+    >
+      {/* Target Handle */}
       <Handle
         type="target"
         position={Position.Top}
+        className="!h-2 !w-2 !border-2 !border-zinc-900 !bg-zinc-400"
       />
 
+      {/* Header */}
       <div
         className={`
-          w-64
-          rounded-xl
-          border
-          ${config.border}
-          bg-zinc-900
-          shadow-lg
-          transition-all
-          duration-200
-          hover:scale-105
-          hover:shadow-2xl
+          flex
+          items-center
+          gap-3
+          px-3
+          py-2.5
+          text-white
+          ${config.color}
         `}
       >
-        {/* Header */}
-
-        <div
-          className={`
-            flex
-            items-center
-            gap-3
-            rounded-t-xl
-            px-4
-            py-3
-            text-white
-            ${config.color}
-          `}
-        >
-          <Icon size={18} />
-
-          <span className="font-semibold">
-            {data.title}
-          </span>
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/20">
+          <Icon size={17} />
         </div>
 
-        {/* Body */}
+        <div className="min-w-0">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-white/70">
+            {data.category}
+          </p>
 
-        <div className="space-y-2 p-4 text-sm">
-          <div>
-            <p className="text-zinc-400">
-              Type
-            </p>
-
-            <p className="font-medium text-white capitalize">
-              {data.category}
-            </p>
-          </div>
-
-          <div>
-            <p className="text-zinc-400">
-              Details
-            </p>
-
-            <p className="text-zinc-200">
-              {data.subtitle}
-            </p>
-          </div>
-
-          {data.status && (
-            <div>
-              <p className="text-zinc-400">
-                Status
-              </p>
-
-              <p className="text-green-400">
-                {data.status}
-              </p>
-            </div>
-          )}
-
-          {data.risk && (
-            <div>
-              <p className="text-zinc-400">
-                Risk
-              </p>
-
-              <p className="text-red-400">
-                {data.risk}
-              </p>
-            </div>
-          )}
+          <p className="truncate text-sm font-semibold text-white">
+            {data.title}
+          </p>
         </div>
       </div>
 
+      {/* Body */}
+      <div className="space-y-2 px-3 py-3">
+
+        {data.subtitle && (
+          <p className="truncate text-xs text-zinc-300">
+            {data.subtitle}
+          </p>
+        )}
+
+        {/* Status */}
+        {data.status && (
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] text-zinc-500">
+              Status
+            </span>
+
+            <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-medium text-zinc-200">
+              {data.status}
+            </span>
+          </div>
+        )}
+
+        {/* Risk */}
+        {data.risk && (
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] text-zinc-500">
+              Risk
+            </span>
+
+            <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-red-400">
+              {data.risk}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Source Handle */}
       <Handle
         type="source"
         position={Position.Bottom}
+        className="!h-2 !w-2 !border-2 !border-zinc-900 !bg-zinc-400"
       />
-    </>
+    </div>
   );
 }
 

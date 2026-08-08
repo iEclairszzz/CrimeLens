@@ -1,67 +1,134 @@
 @import "tailwindcss";
 
-:root {
-
-  /* ===== BACKGROUNDS ===== */
-
-  --bg-main: #111315;
-  --bg-sidebar: #181C20;
-  --bg-card: #20252B;
-  --bg-hover: #2A3038;
-
-  /* ===== BORDERS ===== */
-
-  --border: #343B45;
-
-  /* ===== TEXT ===== */
-
-  --text-primary: #F5F7FA;
-  --text-secondary: #9CA3AF;
-  --text-muted: #6B7280;
-
-  /* ===== ACCENTS ===== */
-
-  --accent: #F4B942;
-  --accent-hover: #D89E27;
-
-  /* ===== STATUS ===== */
-
-  --success: #3FB950;
-  --warning: #F59E0B;
-  --danger: #E5484D;
-
-  /* ===== EXTRA ===== */
-
-  --shadow: rgba(0,0,0,.35);
-
+/* Design tokens. Dark is intentionally the existing CrimeLens palette. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #1d2023;
+  --bg-sidebar: #181c20;
+  --bg-card: #282b2f;
+  --bg-elevated: #202735;
+  --bg-hover: #3e4652;
+  --border: #343b45;
+  --border-subtle: rgb(255 255 255 / 0.08);
+  --text-primary: #f5f7fa;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent: #f4b942;
+  --accent-hover: #d89e27;
+  --accent-soft: rgb(244 185 66 / 0.1);
+  --accent-text: #17191c;
+  --success: #3fb950;
+  --warning: #f59e0b;
+  --danger: #e5484d;
+  --info: #60a5fa;
+  --shadow: rgb(0 0 0 / 0.35);
+  --graph-edge: #52525b;
+  --graph-edge-active: #60a5fa;
+  --graph-grid: #3f3f46;
+  --graph-node: #282b2f;
+  --map-low: #64748b;
+  --map-low-soft: #4b5a69;
+  --map-high: #fff4cf;
+  --category-murder: #ef4444;
+  --category-robbery: #3b82f6;
+  --category-theft: #10b981;
+  --category-fraud: #a855f7;
+  --category-assault: #f97316;
+  --category-kidnapping: #facc15;
+  --category-cyber: #06b6d4;
+  --category-missing: #78716c;
 }
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-main: #f5f7fa;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #eef2f6;
+  --bg-hover: #e6ebf1;
+  --border: #d7dee7;
+  --border-subtle: rgb(30 41 59 / 0.12);
+  --text-primary: #172033;
+  --text-secondary: #526075;
+  --text-muted: #748197;
+  --accent: #b77916;
+  --accent-hover: #8f5c0e;
+  --accent-soft: rgb(183 121 22 / 0.12);
+  --accent-text: #ffffff;
+  --success: #198754;
+  --warning: #b77916;
+  --danger: #c93d42;
+  --info: #2563eb;
+  --shadow: rgb(15 23 42 / 0.12);
+  --graph-edge: #94a3b8;
+  --graph-edge-active: #2563eb;
+  --graph-grid: #cbd5e1;
+  --graph-node: #ffffff;
+  --map-low: #64748b;
+  --map-low-soft: #7890a5;
+  --map-high: #fff4cf;
+  --category-murder: #dc2626;
+  --category-robbery: #2563eb;
+  --category-theft: #059669;
+  --category-fraud: #9333ea;
+  --category-assault: #ea580c;
+  --category-kidnapping: #ca8a04;
+  --category-cyber: #0891b2;
+  --category-missing: #57534e;
 }
 
-html,
-body,
-#root{
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; background: var(--bg-main); color: var(--text-primary); font-family: Inter, sans-serif; }
+body { overflow: hidden; }
 
-  width:100%;
-  height:100%;
+/* Limit theme animation to painted properties; avoid layout transitions. */
+body, body *, body *::before, body *::after { transition-property: background-color, border-color, color, fill, stroke, box-shadow; transition-duration: 160ms; transition-timing-function: ease-out; }
+@media (prefers-reduced-motion: reduce) { body, body *, body *::before, body *::after { transition: none !important; } }
 
-  background:var(--bg-main);
+/* Compatibility layer for the existing component utility classes. */
+.bg-\[\#1A202C\], .bg-zinc-900, .bg-zinc-950 { background-color: var(--bg-card) !important; }
+.bg-\[\#202735\], .bg-\[\#222A38\] { background-color: var(--bg-elevated) !important; }
+.bg-\[\#3e4652\] { background-color: var(--bg-hover) !important; }
+.border-gray-700, .border-zinc-800, .border-zinc-700 { border-color: var(--border) !important; }
+.border-white\/20, .border-white\/10, .border-white\/5 { border-color: var(--border-subtle) !important; }
+.text-white, .text-stone-100, .text-zinc-200 { color: var(--text-primary) !important; }
+.text-gray-200, .text-gray-300, .text-stone-300, .text-zinc-300, .text-zinc-400 { color: var(--text-secondary) !important; }
+.text-gray-400, .text-gray-500, .text-stone-400, .text-stone-500, .text-zinc-500 { color: var(--text-muted) !important; }
+input, select, textarea { background-color: var(--bg-card); color: var(--text-primary); border-color: var(--border); }
+option { background: var(--bg-card); color: var(--text-primary); }
+.leaflet-control-zoom a, .leaflet-control-attribution { background: var(--bg-card) !important; color: var(--text-secondary) !important; border-color: var(--border) !important; }
 
-  color:var(--text-primary);
+.theme-control { color: var(--text-secondary); }
+.theme-control:hover { background: var(--bg-hover); color: var(--accent); }
+.category-indicator { background: var(--indicator-color); box-shadow: 0 0 0 3px color-mix(in srgb, var(--indicator-color) 18%, transparent), 0 2px 7px color-mix(in srgb, var(--indicator-color) 55%, transparent); }
+.dashboard-stat { background: var(--bg-card); border-color: var(--border-subtle); color: var(--text-primary); }
+.dashboard-stat:hover, .dashboard-stat.is-active { background: var(--bg-hover); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.dashboard-stat__label { color: var(--text-secondary); }
+.dashboard-stat.is-active .dashboard-stat__label { color: var(--accent); }
+.category-filter { background: var(--bg-card); border-color: var(--border-subtle); color: var(--text-secondary); }
+.category-filter:hover, .category-filter.is-active { background: var(--bg-hover); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); color: var(--text-primary); }
+.category-filter.is-active { box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--accent) 55%, transparent); }
+.category-filter__hint { color: var(--text-muted); }
+.case-card:hover { border-color: var(--accent) !important; }
+.bg-\[\#111827\] { background-color: var(--bg-main) !important; }
+.bg-\[\#2A3344\] { background-color: var(--bg-hover) !important; }
+.bg-gray-700 { background-color: var(--bg-hover) !important; }
+.bg-blue-500\/20 { background-color: color-mix(in srgb, var(--info) 16%, transparent) !important; }
+.text-blue-400 { color: var(--info) !important; }
+.focus\:border-blue-500:focus, .focus\:border-amber-500:focus { border-color: var(--accent) !important; }
+.react-flow__minimap, .react-flow__controls-button { background: var(--bg-card) !important; border-color: var(--border) !important; fill: var(--text-secondary) !important; }
+.react-flow__controls-button svg { fill: var(--text-secondary) !important; }
+.tab-count { background: color-mix(in srgb, var(--text-primary) 16%, transparent); color: inherit; }
+.tab-button.is-active .tab-count { background: color-mix(in srgb, var(--accent-text) 20%, transparent); color: var(--accent-text); }
+.priority-filter__summary:hover, .priority-filter[open] .priority-filter__summary { background: var(--bg-hover); border-color: var(--accent); }
+.priority-filter__menu { box-shadow: 0 14px 28px -12px var(--shadow); }
+.priority-filter__option { cursor: pointer; }
+.priority-filter__option:hover { background: var(--bg-hover); color: var(--text-primary); }
+.priority-filter__option:has(input:checked) { background: var(--accent-soft); color: var(--text-primary); }
+.priority-filter__option input { accent-color: var(--accent); }
 
-  font-family:Inter, sans-serif;
-
-}
-
-body{
-
-  overflow:hidden;
-
-}
+/* ===== Restored from the pre-theming version (Leaflet map + popups + React Flow) ===== */
 
 .leaflet-container {
   background: #1a2027;
@@ -82,15 +149,19 @@ body{
   color: var(--text-primary) !important;
 }
 
-.leaflet-control-attribution {
-  background: rgba(24, 28, 32, .8) !important;
-  color: var(--text-muted) !important;
-}
-
 .leaflet-control-attribution a {
   color: var(--text-secondary) !important;
 }
 
+.enterprise-map-marker {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: enterprise-marker-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes enterprise-marker-pulse {
+  50% { opacity: .65; transform: scale(1.28); }
+}
 
 .crime-popup h3 {
   margin: 2px 0 10px;
@@ -118,3 +189,11 @@ body{
   padding-top: 9px;
 }
 
+.react-flow__controls {
+  z-index: 20;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
