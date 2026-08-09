@@ -174,7 +174,7 @@ export default function CustomEdge({
             className="rounded-md border px-2 py-1 text-[10px] font-medium shadow-lg backdrop-blur"
             style={{
               color: config.color,
-              backgroundColor: config.background,
+              backgroundColor: `color-mix(in srgb, ${config.color} 12%, var(--bg-card))`,
               borderColor: `${config.color}40`,
             }}
           >

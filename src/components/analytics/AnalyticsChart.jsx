@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useTheme } from "../../utils/theme";
 
 const monthlyData = [
   { month: "Sep", cases: 420 },
@@ -46,27 +47,28 @@ const areaData = [
 ];
 
 const tooltipStyle = {
-  background: "#0B0F19",
-  border: "1px solid #2B3442",
+  background: "var(--tooltip-bg)",
+  border: "1px solid var(--tooltip-border)",
   borderRadius: 12,
-  color: "#F8FAFC",
+  color: "var(--text-primary)",
 };
 
 export function MonthlyTrend() {
+  const [theme] = useTheme();
   return (
-    <ResponsiveContainer width="100%" height="100%">
+    <ResponsiveContainer key={theme} width="100%" height="100%">
       <LineChart data={monthlyData} margin={{ left: -18, right: 8, top: 8 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#263041" />
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
 
         <XAxis
           dataKey="month"
-          tick={{ fill: "#94A3B8", fontSize: 12 }}
-          axisLine={{ stroke: "#263041" }}
+          tick={{ fill: "var(--text-muted)", fontSize: 12 }}
+          axisLine={{ stroke: "var(--chart-grid)" }}
           tickLine={false}
         />
 
         <YAxis
-          tick={{ fill: "#94A3B8", fontSize: 12 }}
+          tick={{ fill: "var(--text-muted)", fontSize: 12 }}
           axisLine={false}
           tickLine={false}
         />
@@ -76,10 +78,10 @@ export function MonthlyTrend() {
         <Line
           type="monotone"
           dataKey="cases"
-          stroke="#F4B942"
+          stroke="var(--accent)"
           strokeWidth={3}
           dot={false}
-          activeDot={{ r: 6, fill: "#F4B942" }}
+          activeDot={{ r: 6, fill: "var(--accent)" }}
         />
       </LineChart>
     </ResponsiveContainer>
@@ -87,10 +89,11 @@ export function MonthlyTrend() {
 }
 
 export function CategoryDistribution() {
+  const [theme] = useTheme();
   return (
     <div className="flex flex-col gap-5">
       <div className="h-[260px]">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer key={theme} width="100%" height="100%">
           <PieChart>
             <Pie
               data={categoryData}
@@ -138,35 +141,36 @@ export function CategoryDistribution() {
 }
 
 export function AreaComparison() {
+  const [theme] = useTheme();
   return (
-    <ResponsiveContainer width="100%" height="100%">
+    <ResponsiveContainer key={theme} width="100%" height="100%">
       <BarChart
         data={areaData}
         margin={{ left: -18, right: 8, top: 8, bottom: 5 }}
       >
-        <CartesianGrid strokeDasharray="3 3" stroke="#263041" />
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
 
         <XAxis
           dataKey="area"
-          tick={{ fill: "#94A3B8", fontSize: 12 }}
-          axisLine={{ stroke: "#263041" }}
+          tick={{ fill: "var(--text-muted)", fontSize: 12 }}
+          axisLine={{ stroke: "var(--chart-grid)" }}
           tickLine={false}
         />
 
         <YAxis
-          tick={{ fill: "#94A3B8", fontSize: 12 }}
+          tick={{ fill: "var(--text-muted)", fontSize: 12 }}
           axisLine={false}
           tickLine={false}
         />
 
         <Tooltip
           contentStyle={tooltipStyle}
-          cursor={{ fill: "#1F2937" }}
+          cursor={{ fill: "var(--chart-cursor)" }}
         />
 
         <Bar
           dataKey="cases"
-          fill="#F4B942"
+          fill="var(--accent)"
           radius={[7, 7, 0, 0]}
         />
       </BarChart>
@@ -175,13 +179,14 @@ export function AreaComparison() {
 }
 
 export function MiniLine({ data }) {
+  const [theme] = useTheme();
   return (
-    <ResponsiveContainer width="100%" height="100%">
+    <ResponsiveContainer key={theme} width="100%" height="100%">
       <LineChart data={data}>
         <Line
           type="monotone"
           dataKey="value"
-          stroke="#F4B942"
+          stroke="var(--accent)"
           strokeWidth={2}
           dot={false}
         />

@@ -8,7 +8,7 @@
 
 //         <div>
 //           <h3 className="font-semibold text-white">
-//             Alex Morgan
+//             Akash Singh
 //           </h3>
 
 //           <p className="text-sm text-slate-400">
@@ -56,16 +56,17 @@ function DetectiveCard() {
       <img
         src="https://i.pravatar.cc/150?img=12"
         alt="Detective"
-        className="h-16 w-16 rounded-full object-cover border-2 border-white"
+        className="h-16 w-16 rounded-full border-2 object-cover"
+        style={{ borderColor: "var(--border)" }}
       />
 
       {/* Details */}
       <div>
-        <h3 className="text-lg font-bold text-white">
-                Alex Morgan
+        <h3 className="text-lg font-bold" style={{ color: "var(--text-primary)" }}>
+                Akash Singh
         </h3>
 
-        <p className="text-sm text-white">
+        <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
           Lead Investigator
         </p>
       </div>

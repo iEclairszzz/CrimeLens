@@ -3,6 +3,7 @@ import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from "react-leaf
 import L from "leaflet";
 import { FiMaximize2, FiMinimize2 } from "react-icons/fi";
 import "leaflet.heat";
+import { useTheme } from "../../utils/theme";
 
 const hotspots = [
   { city: "Mumbai", type: "Robbery", count: 324, position: [19.076, 72.8777], intensity: 0.95 },
@@ -24,11 +25,12 @@ function HeatLayer({ points, fullscreen }) {
 
 export default function AnalyticsHeatmap() {
   const [fullscreen, setFullscreen] = useState(false);
+  const [theme] = useTheme();
   const points = hotspots.map((spot) => [...spot.position, spot.intensity]);
   return <section className={`rounded-[20px] border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-xl shadow-black/20 ${fullscreen ? "fixed inset-4 z-[70]" : ""}`}>
     <div className="mb-5 flex items-center justify-between gap-4"><div><h2 className="font-semibold text-white">Crime Heatmap</h2><p className="mt-1 text-sm text-slate-400">Live hotspots and crime marker activity</p></div><button type="button" onClick={() => setFullscreen((value) => !value)} className="rounded-xl border border-[var(--border)] bg-[var(--bg-main)] p-2.5 text-slate-300 transition hover:border-[var(--accent)] hover:text-white" aria-label={fullscreen ? "Exit fullscreen" : "View fullscreen"}>{fullscreen ? <FiMinimize2 /> : <FiMaximize2 />}</button></div>
     <div className={`${fullscreen ? "h-[calc(100%-68px)]" : "h-[470px]"} relative overflow-hidden rounded-2xl border border-[#263041]`}>
-      <MapContainer center={[22.6, 79.7]} zoom={5} minZoom={4} className="h-full w-full" scrollWheelZoom><TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" /><HeatLayer points={points} fullscreen={fullscreen} />{hotspots.map((spot) => <CircleMarker key={spot.city} center={spot.position} radius={9} pathOptions={{ className: "enterprise-map-marker", color: "#fff", fillColor: "#F4B942", fillOpacity: 1, weight: 2 }}><Popup><div className="crime-popup"><p className="crime-popup__type">{spot.type} hotspot</p><h3>{spot.city}</h3><p><strong>{spot.count}</strong> aggregated reports</p></div></Popup></CircleMarker>)}</MapContainer>
+      <MapContainer key={theme} center={[22.6, 79.7]} zoom={5} minZoom={4} className="h-full w-full" scrollWheelZoom><TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' url={`https://{s}.basemaps.cartocdn.com/${theme === "dark" ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`} /><HeatLayer points={points} fullscreen={fullscreen} />{hotspots.map((spot) => <CircleMarker key={spot.city} center={spot.position} radius={9} pathOptions={{ className: "enterprise-map-marker", color: "#fff", fillColor: "#F4B942", fillOpacity: 1, weight: 2 }}><Popup><div className="crime-popup"><p className="crime-popup__type">{spot.type} hotspot</p><h3>{spot.city}</h3><p><strong>{spot.count}</strong> aggregated reports</p></div></Popup></CircleMarker>)}</MapContainer>
       <div className="pointer-events-none absolute bottom-4 left-4 z-[500] rounded-xl border border-[var(--border)] bg-[var(--bg-card)]/95 px-3 py-2 text-xs text-slate-300 shadow-lg"><p className="mb-1.5 font-medium text-white">Crime intensity</p><div className="h-1.5 w-32 rounded-full bg-[linear-gradient(90deg,#475569,#D89E27,#F4B942,#EF4444)]" /><div className="mt-1 flex justify-between text-[10px] text-slate-500"><span>Lower</span><span>Higher</span></div></div>
     </div>
   </section>;

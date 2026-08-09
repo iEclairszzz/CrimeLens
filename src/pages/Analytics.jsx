@@ -101,7 +101,7 @@ function Analytics() {
       {/* Charts */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {/* Monthly Trend */}
-        <div className="rounded-[20px] border border-[#263041] bg-[#161B22] p-7 shadow-xl shadow-black/20">
+        <div className="rounded-[20px] border border-[var(--border)] bg-[var(--bg-card)] p-7 shadow-xl shadow-black/20">
           <div className="mb-5">
             <h2 className="text-lg font-semibold text-white">
               Monthly Crime Trend
@@ -118,7 +118,7 @@ function Analytics() {
         </div>
 
         {/* Category Distribution */}
-        <div className="rounded-[20px] border border-[#263041] bg-[#161B22] p-7 shadow-xl shadow-black/20">
+        <div className="rounded-[20px] border border-[var(--border)] bg-[var(--bg-card)] p-7 shadow-xl shadow-black/20">
           <div className="mb-5">
             <h2 className="text-lg font-semibold text-white">
               Crime Distribution
@@ -133,7 +133,7 @@ function Analytics() {
         </div>
 
         {/* Area Comparison */}
-        <div className="rounded-[20px] border border-[#263041] bg-[#161B22] p-7 shadow-xl shadow-black/20 xl:col-span-2">
+        <div className="rounded-[20px] border border-[var(--border)] bg-[var(--bg-card)] p-7 shadow-xl shadow-black/20 xl:col-span-2">
           <div className="mb-5">
             <h2 className="text-lg font-semibold text-white">
               Area Comparison

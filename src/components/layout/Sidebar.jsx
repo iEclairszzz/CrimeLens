@@ -1,6 +1,7 @@
 import Logo from "./Logo";
 import DetectiveCard from "./DetectiveCard";
 import NavItem from "./NavItem";
+import ThemeToggle from "./ThemeToggle";
 
 import { navigation } from "../../data/navigation";
 
@@ -23,7 +24,10 @@ function Sidebar() {
         </nav>
       </div>
 
-      <DetectiveCard />
+      <div>
+        <ThemeToggle />
+        <DetectiveCard />
+      </div>
     </aside>
   );
 }

@@ -26,15 +26,11 @@ function StatCard({ label, value, active, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className={`group relative flex flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border px-5 py-4 text-center transition-all duration-300 ${
-        active
-          ? "border border-white/20 bg-[#3e4652] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_8px_20px_-8px_rgba(255,255,255,0.08)]"
-          : "border border-white/20 bg-[#282b2f] hover:border-white/10 hover:bg-[#3e4652]"
-      }`}
+      className={`dashboard-stat group relative flex flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border px-5 py-4 text-center transition-all duration-300 ${active ? "is-active" : ""}`}
     >
       <span className="flex items-center gap-2">
-        <span className={`h-2 w-2 rounded-full transition-all ${active ? "bg-amber-400 shadow-[0_0_10px_2px_rgba(251,191,36,0.6)]" : "bg-stone-600"}`} />
-        <span className={`text-sm font-semibold transition-colors ${active ? "text-amber-300" : "text-stone-300 group-hover:text-amber-300"}`}>{label}</span>
+        <span className={`h-2 w-2 rounded-full transition-all ${active ? "bg-amber-400" : "bg-stone-600"}`} />
+        <span className="dashboard-stat__label text-sm font-semibold transition-colors group-hover:text-[var(--accent)]">{label}</span>
       </span>
       <span className="font-mono-data text-2xl font-bold text-white">{value}</span>
     </button>
@@ -99,15 +95,15 @@ export default function Dashboard() {
             <div className="text-xs text-stone-500">{dateLabel}</div>
           </div>
         </div>
-        <div className="flex flex-1 flex-col gap-3 rounded-xl border p-4 animate-fade-up" style={{ background: "var(--bg-hover)", borderColor: "var(--border)", animationDelay: "120ms" }}>
+        <div className="flex flex-1 flex-col gap-3 rounded-xl border p-4 animate-fade-up" style={{ background: "var(--bg-elevated)", borderColor: "var(--border)", animationDelay: "120ms" }}>
           {categories.map((category) => (
             <button
               key={category.label}
               type="button"
               onClick={() => setCrimeType((current) => current === category.label ? "All" : category.label)}
-              className={`flex flex-1 items-center gap-3 rounded-xl border bg-[#282b2f] px-4 py-3 text-left text-sm font-medium transition-all duration-300 ${crimeType === category.label ? "border-amber-500/40 bg-[#3e4652] text-amber-300 shadow-[0_8px_20px_-12px_rgba(251,191,36,0.55)]" : "border-white/5 text-stone-300 shadow-[0_8px_20px_-14px_rgba(0,0,0,0.65)] hover:border-white/10 hover:bg-[#3e4652] hover:text-stone-100 hover:shadow-[0_10px_24px_-12px_rgba(0,0,0,0.75)]"}`}
+              className={`category-filter flex flex-1 items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-medium transition-all duration-300 ${crimeType === category.label ? "is-active" : ""}`}
             >
-              <span className={`h-3 w-3 shrink-0 rounded-full ring-4 ring-black/10 ${category.color}`} />
+              <span className={`h-3 w-3 shrink-0 rounded-full ${category.color}`} />
               {category.label}
             </button>
           ))}

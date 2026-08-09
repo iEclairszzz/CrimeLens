@@ -12,7 +12,7 @@ export const cases = [
     category: "Cybercrime",
 
     assignedPersonnel: {
-      leadDetective: "Alex Morgan",
+      leadDetective: "Akash Singh",
       department: "Mumbai Cyber Cell",
       collaboratingUnits: [
         "Pune Cyber Division",
@@ -67,7 +67,7 @@ export const cases = [
     type: "Case",
     title: "Case Registered",
     description: "Investigation officially initiated after receiving multiple complaints.",
-    officer: "Alex Morgan",
+    officer: "Akash Singh",
     date: "12 Jul 2026",
     time: "14:21",
   },
@@ -141,7 +141,7 @@ export const cases = [
 
   category: "Financial Records",
 
-  uploadedBy: "Alex Morgan",
+  uploadedBy: "Akash Singh",
 
   dateAdded: "18 Jul 2026 • 11:25",
 
@@ -149,7 +149,7 @@ export const cases = [
 
   chainOfCustody: [
     {
-      holder: "Alex Morgan",
+      holder: "Akash Singh",
       action: "Collected",
       date: "18 Jul 2026 • 11:25",
     },
@@ -176,7 +176,7 @@ export const cases = [
   category: "Financial Fraud",
 
   assignedPersonnel: {
-    leadDetective: "Alex Morgan",
+    leadDetective: "Akash Singh",
     department: "Economic Offences Wing",
     collaboratingUnits: [
       "Enforcement Directorate",
@@ -232,7 +232,7 @@ export const cases = [
       title: "Case Registered",
       description:
         "Investigation officially initiated following a financial intelligence report concerning suspicious fund transfers.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "18 Jul 2026",
       time: "09:10",
     },
@@ -252,7 +252,7 @@ export const cases = [
       title: "Shell Company Network Mapped",
       description:
         "Investigators identified common directors and registered addresses connecting several companies under review.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "22 Jul 2026",
       time: "10:20",
     },
@@ -352,7 +352,7 @@ export const cases = [
 
       category: "Financial Records",
 
-      uploadedBy: "Alex Morgan",
+      uploadedBy: "Akash Singh",
 
       dateAdded: "29 Jul 2026 • 13:15",
 
@@ -360,7 +360,7 @@ export const cases = [
 
       chainOfCustody: [
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Collected",
           date: "29 Jul 2026 • 13:15",
         },
@@ -515,7 +515,7 @@ export const cases = [
           date: "6 Aug 2026 • 17:05",
         },
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Reviewed",
           date: "6 Aug 2026 • 17:20",
         },
@@ -537,7 +537,7 @@ export const cases = [
   category: "Cybercrime",
 
   assignedPersonnel: {
-    leadDetective: "Alex Morgan",
+    leadDetective: "Akash Singh",
     department: "National Cyber Crime Unit",
     collaboratingUnits: [
       "CERT-In",
@@ -594,7 +594,7 @@ export const cases = [
       title: "Case Registered",
       description:
         "Investigation officially initiated after intelligence identified an underground marketplace distributing stolen credentials and other illegal digital goods.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "22 Jul 2026",
       time: "18:35",
     },
@@ -654,7 +654,7 @@ export const cases = [
       title: "Digital Evidence Uploaded",
       description:
         "Additional server records, account information, and cryptocurrency transaction data were added to the case file.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "8 Aug 2026",
       time: "10:42",
     },
@@ -743,7 +743,7 @@ export const cases = [
           date: "30 Jul 2026 • 12:10",
         },
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Transferred",
           date: "30 Jul 2026 • 14:35",
         },
@@ -825,12 +825,12 @@ export const cases = [
       title: "Marketplace Intelligence Report",
       type: "Report",
       category: "Intelligence",
-      uploadedBy: "Alex Morgan",
+      uploadedBy: "Akash Singh",
       dateAdded: "8 Aug 2026 • 10:42",
       status: "Reviewed",
       chainOfCustody: [
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Created",
           date: "8 Aug 2026 • 10:42",
         },
@@ -857,7 +857,7 @@ export const cases = [
   category: "Human Trafficking",
 
   assignedPersonnel: {
-    leadDetective: "Alex Morgan",
+    leadDetective: "Akash Singh",
     department: "Anti Human Trafficking Unit",
     collaboratingUnits: [
       "NIA",
@@ -914,7 +914,7 @@ export const cases = [
       title: "Case Registered",
       description:
         "Investigation officially initiated following intelligence concerning a suspected cross-state trafficking network.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "30 Jul 2026",
       time: "11:50",
     },
@@ -974,7 +974,7 @@ export const cases = [
       title: "Identity Documents Recovered",
       description:
         "Multiple identity and employment-related documents were recovered and added to the case evidence.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "8 Aug 2026",
       time: "10:42",
     },
@@ -1053,12 +1053,12 @@ export const cases = [
       title: "Recovered Identity Documents",
       type: "Physical",
       category: "Identity Records",
-      uploadedBy: "Alex Morgan",
+      uploadedBy: "Akash Singh",
       dateAdded: "8 Aug 2026 • 10:42",
       status: "Collected",
       chainOfCustody: [
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Collected",
           date: "8 Aug 2026 • 10:42",
         },
@@ -1155,7 +1155,7 @@ export const cases = [
           date: "8 Aug 2026 • 09:15",
         },
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Reviewed",
           date: "8 Aug 2026 • 10:00",
         },
@@ -1177,7 +1177,7 @@ export const cases = [
   category: "Homicide",
 
   assignedPersonnel: {
-    leadDetective: "Alex Morgan",
+    leadDetective: "Akash Singh",
     department: "Homicide Division",
     collaboratingUnits: [
       "Forensic Science Laboratory",
@@ -1233,7 +1233,7 @@ export const cases = [
       title: "Case Registered",
       description:
         "Homicide investigation officially initiated following the discovery of a deceased corporate executive.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "03 Aug 2026",
       time: "08:15",
     },
@@ -1283,7 +1283,7 @@ export const cases = [
       title: "Suspect Statements Conflict",
       description:
         "Investigators identified significant inconsistencies between statements provided by two individuals connected to the victim.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "07 Aug 2026",
       time: "16:15",
     },
@@ -1405,7 +1405,7 @@ export const cases = [
           date: "08 Aug 2026 • 10:42",
         },
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Reviewed",
           date: "08 Aug 2026 • 11:05",
         },
@@ -1428,7 +1428,7 @@ export const cases = [
           date: "04 Aug 2026 • 11:25",
         },
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Reviewed",
           date: "05 Aug 2026 • 09:40",
         },
@@ -1464,12 +1464,12 @@ export const cases = [
       title: "Corporate Dispute Documents",
       type: "Document",
       category: "Background Evidence",
-      uploadedBy: "Alex Morgan",
+      uploadedBy: "Akash Singh",
       dateAdded: "07 Aug 2026 • 13:15",
       status: "Collected",
       chainOfCustody: [
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Collected",
           date: "07 Aug 2026 • 13:15",
         },
@@ -1496,7 +1496,7 @@ export const cases = [
   category: "Illegal Arms Trafficking",
 
   assignedPersonnel: {
-    leadDetective: "Alex Morgan",
+    leadDetective: "Akash Singh",
     department: "Crime Branch",
     collaboratingUnits: [
       "Border Security Force",
@@ -1553,7 +1553,7 @@ export const cases = [
       title: "Case Registered",
       description:
         "Investigation formally registered following intelligence concerning an interstate trafficking network.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "05 Aug 2026",
       time: "20:45",
     },
@@ -1613,7 +1613,7 @@ export const cases = [
       title: "Investigation Concluded",
       description:
         "Final evidence review was completed and the investigation was formally closed following coordinated enforcement action.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "14 Aug 2026",
       time: "17:20",
     },
@@ -1738,12 +1738,12 @@ export const cases = [
       title: "Suspect Interview Records",
       type: "Statement",
       category: "Interview Evidence",
-      uploadedBy: "Alex Morgan",
+      uploadedBy: "Akash Singh",
       dateAdded: "12 Aug 2026 • 15:30",
       status: "Reviewed",
       chainOfCustody: [
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Recorded",
           date: "12 Aug 2026 • 15:30",
         },
@@ -1771,7 +1771,7 @@ export const cases = [
           date: "13 Aug 2026 • 12:20",
         },
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Reviewed",
           date: "13 Aug 2026 • 15:05",
         },
@@ -1784,12 +1784,12 @@ export const cases = [
       title: "Final Investigation Report",
       type: "Report",
       category: "Case Documentation",
-      uploadedBy: "Alex Morgan",
+      uploadedBy: "Akash Singh",
       dateAdded: "14 Aug 2026 • 17:20",
       status: "Finalized",
       chainOfCustody: [
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Created",
           date: "14 Aug 2026 • 17:20",
         },
@@ -1816,7 +1816,7 @@ export const cases = [
   category: "Missing Person",
 
   assignedPersonnel: {
-    leadDetective: "Alex Morgan",
+    leadDetective: "Akash Singh",
     department: "Missing Persons Bureau",
     collaboratingUnits: [
       "Pune Police",
@@ -1873,7 +1873,7 @@ export const cases = [
       title: "Missing Person Reported",
       description:
         "Investigation officially initiated after the disappearance of a software engineer was reported.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "08 Aug 2026",
       time: "13:05",
     },
@@ -1893,7 +1893,7 @@ export const cases = [
       title: "Last Digital Activity Established",
       description:
         "Investigators established the approximate time of the missing person's last known digital activity.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "09 Aug 2026",
       time: "11:15",
     },
@@ -1933,7 +1933,7 @@ export const cases = [
       title: "Digital Activity Report Uploaded",
       description:
         "A consolidated report of the missing person's recent digital activity was added to the investigation file.",
-      officer: "Alex Morgan",
+      officer: "Akash Singh",
       date: "12 Aug 2026",
       time: "10:42",
     },
@@ -2012,12 +2012,12 @@ export const cases = [
       title: "Last Known Digital Activity Report",
       type: "Report",
       category: "Digital Activity",
-      uploadedBy: "Alex Morgan",
+      uploadedBy: "Akash Singh",
       dateAdded: "12 Aug 2026 • 10:42",
       status: "Under Review",
       chainOfCustody: [
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Created",
           date: "12 Aug 2026 • 10:42",
         },
@@ -2068,7 +2068,7 @@ export const cases = [
           date: "10 Aug 2026 • 14:20",
         },
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Verified",
           date: "10 Aug 2026 • 16:05",
         },
@@ -2114,7 +2114,7 @@ export const cases = [
           date: "12 Aug 2026 • 09:10",
         },
         {
-          holder: "Alex Morgan",
+          holder: "Akash Singh",
           action: "Reviewed",
           date: "12 Aug 2026 • 10:00",
         },

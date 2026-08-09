@@ -23,6 +23,13 @@
   --danger: #e5484d;
   --info: #60a5fa;
   --shadow: rgb(0 0 0 / 0.35);
+  --shadow-strong: rgb(0 0 0 / 0.52);
+  --input-bg: #202735;
+  --tooltip-bg: #17191c;
+  --tooltip-border: #343b45;
+  --chart-grid: #343b45;
+  --chart-cursor: #303640;
+  --map-tile: dark;
   --graph-edge: #52525b;
   --graph-edge-active: #60a5fa;
   --graph-grid: #3f3f46;
@@ -61,6 +68,13 @@
   --danger: #c93d42;
   --info: #2563eb;
   --shadow: rgb(15 23 42 / 0.12);
+  --shadow-strong: rgb(15 23 42 / 0.2);
+  --input-bg: #ffffff;
+  --tooltip-bg: #ffffff;
+  --tooltip-border: #d7dee7;
+  --chart-grid: #d7dee7;
+  --chart-cursor: #eef2f6;
+  --map-tile: light;
   --graph-edge: #94a3b8;
   --graph-edge-active: #2563eb;
   --graph-grid: #cbd5e1;
@@ -87,20 +101,23 @@ body, body *, body *::before, body *::after { transition-property: background-co
 @media (prefers-reduced-motion: reduce) { body, body *, body *::before, body *::after { transition: none !important; } }
 
 /* Compatibility layer for the existing component utility classes. */
-.bg-\[\#1A202C\], .bg-zinc-900, .bg-zinc-950 { background-color: var(--bg-card) !important; }
+.bg-\[\#1A202C\], .bg-\[\#161B22\], .bg-zinc-900, .bg-zinc-950 { background-color: var(--bg-card) !important; }
 .bg-\[\#202735\], .bg-\[\#222A38\] { background-color: var(--bg-elevated) !important; }
 .bg-\[\#3e4652\] { background-color: var(--bg-hover) !important; }
-.border-gray-700, .border-zinc-800, .border-zinc-700 { border-color: var(--border) !important; }
+.border-gray-700, .border-zinc-800, .border-zinc-700, .border-\[\#263041\] { border-color: var(--border) !important; }
 .border-white\/20, .border-white\/10, .border-white\/5 { border-color: var(--border-subtle) !important; }
 .text-white, .text-stone-100, .text-zinc-200 { color: var(--text-primary) !important; }
 .text-gray-200, .text-gray-300, .text-stone-300, .text-zinc-300, .text-zinc-400 { color: var(--text-secondary) !important; }
-.text-gray-400, .text-gray-500, .text-stone-400, .text-stone-500, .text-zinc-500 { color: var(--text-muted) !important; }
-input, select, textarea { background-color: var(--bg-card); color: var(--text-primary); border-color: var(--border); }
+.text-gray-400, .text-gray-500, .text-stone-400, .text-stone-500, .text-zinc-500, .text-zinc-600, .text-slate-500 { color: var(--text-muted) !important; }
+.text-slate-300, .text-slate-400 { color: var(--text-secondary) !important; }
+input, select, textarea { background-color: var(--input-bg); color: var(--text-primary); border-color: var(--border); }
+input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
 option { background: var(--bg-card); color: var(--text-primary); }
 .leaflet-control-zoom a, .leaflet-control-attribution { background: var(--bg-card) !important; color: var(--text-secondary) !important; border-color: var(--border) !important; }
 
 .theme-control { color: var(--text-secondary); }
 .theme-control:hover { background: var(--bg-hover); color: var(--accent); }
+.theme-control:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .category-indicator { background: var(--indicator-color); box-shadow: 0 0 0 3px color-mix(in srgb, var(--indicator-color) 18%, transparent), 0 2px 7px color-mix(in srgb, var(--indicator-color) 55%, transparent); }
 .dashboard-stat { background: var(--bg-card); border-color: var(--border-subtle); color: var(--text-primary); }
 .dashboard-stat:hover, .dashboard-stat.is-active { background: var(--bg-hover); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
@@ -114,11 +131,14 @@ option { background: var(--bg-card); color: var(--text-primary); }
 .bg-\[\#111827\] { background-color: var(--bg-main) !important; }
 .bg-\[\#2A3344\] { background-color: var(--bg-hover) !important; }
 .bg-gray-700 { background-color: var(--bg-hover) !important; }
+.bg-zinc-800 { background-color: var(--bg-hover) !important; }
 .bg-blue-500\/20 { background-color: color-mix(in srgb, var(--info) 16%, transparent) !important; }
 .text-blue-400 { color: var(--info) !important; }
 .focus\:border-blue-500:focus, .focus\:border-amber-500:focus { border-color: var(--accent) !important; }
 .react-flow__minimap, .react-flow__controls-button { background: var(--bg-card) !important; border-color: var(--border) !important; fill: var(--text-secondary) !important; }
 .react-flow__controls-button svg { fill: var(--text-secondary) !important; }
+.react-flow__minimap-mask { fill: color-mix(in srgb, var(--accent) 18%, transparent) !important; stroke: var(--accent) !important; }
+.react-flow__attribution { background: var(--bg-card) !important; color: var(--text-muted) !important; }
 .tab-count { background: color-mix(in srgb, var(--text-primary) 16%, transparent); color: inherit; }
 .tab-button.is-active .tab-count { background: color-mix(in srgb, var(--accent-text) 20%, transparent); color: var(--accent-text); }
 .priority-filter__summary:hover, .priority-filter[open] .priority-filter__summary { background: var(--bg-hover); border-color: var(--accent); }
@@ -131,7 +151,7 @@ option { background: var(--bg-card); color: var(--text-primary); }
 /* ===== Restored from the pre-theming version (Leaflet map + popups + React Flow) ===== */
 
 .leaflet-container {
-  background: #1a2027;
+  background: var(--bg-elevated);
   font-family: Inter, sans-serif;
 }
 
@@ -139,7 +159,7 @@ option { background: var(--bg-card); color: var(--text-primary); }
   overflow: hidden;
   border: 1px solid var(--border) !important;
   border-radius: 8px !important;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, .3) !important;
+  box-shadow: 0 8px 18px var(--shadow) !important;
 }
 
 .leaflet-bar a,
@@ -170,7 +190,7 @@ option { background: var(--bg-card); color: var(--text-primary); }
 
 .crime-popup p {
   margin: 5px 0;
-  color: #4b5563;
+  color: var(--text-secondary);
   font-size: 13px;
   line-height: 1.4;
 }
@@ -185,7 +205,7 @@ option { background: var(--bg-card); color: var(--text-primary); }
 
 .crime-popup .crime-popup__description {
   margin-top: 10px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--border);
   padding-top: 9px;
 }
 
@@ -197,3 +217,14 @@ option { background: var(--bg-card); color: var(--text-primary); }
   background: var(--bg-hover) !important;
   color: var(--text-primary) !important;
 }
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--tooltip-bg); color: var(--text-primary); }
+.leaflet-popup-content { color: var(--text-primary); }
+.leaflet-container a { color: var(--accent); }
+.app-map .leaflet-tile-pane { filter: var(--map-filter, none); }
+.network-surface { background: var(--bg-main); border-color: var(--border); }
+.network-panel, .network-toolbar, .network-node { background: var(--bg-card); border-color: var(--border); color: var(--text-primary); }
+.network-muted { color: var(--text-muted); }
+.network-secondary { color: var(--text-secondary); }
+.network-toolbar:hover, .network-control:hover { background: var(--bg-hover); color: var(--text-primary); }
+.network-control { color: var(--text-secondary); }

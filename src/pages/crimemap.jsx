@@ -4,6 +4,7 @@ import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.heat";
+import { useTheme } from "../utils/theme";
 
 const crimeData = [
   { type: "Murder", area: "Delhi", position: [28.6139, 77.209], cases: 86 },
@@ -55,6 +56,7 @@ function HeatLayer({ points }) {
 }
 
 export default function CrimeRateMap({ crimeType = "All" }) {
+  const [theme] = useTheme();
   const filteredData = useMemo(() => crimeData.filter((crime) => crimeType === "All" || crime.type === crimeType), [crimeType]);
   const heatPoints = useMemo(() => filteredData.map((crime) => [...crime.position, crime.cases / 325]), [filteredData]);
 
@@ -62,6 +64,7 @@ export default function CrimeRateMap({ crimeType = "All" }) {
     <section className="flex min-h-0 w-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 shadow-xl shadow-black/20 lg:flex-1">
       <div className="relative aspect-[4/3] min-h-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-main)] shadow-inner shadow-black/30 lg:flex-1 lg:aspect-auto">
         <MapContainer
+          key={theme}
           center={[22.5, 79]}
           zoom={5}
           minZoom={4}
@@ -76,7 +79,7 @@ export default function CrimeRateMap({ crimeType = "All" }) {
           markerZoomAnimation
           worldCopyJump
         >
-          <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" />
+          <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' url={`https://{s}.basemaps.cartocdn.com/${theme === "dark" ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`} />
           <HeatLayer points={heatPoints} />
         </MapContainer>
         <div className="pointer-events-none absolute bottom-4 left-4 z-[500] rounded-lg border border-[var(--border)] bg-[var(--bg-card)]/95 px-3 py-2 shadow-lg backdrop-blur">

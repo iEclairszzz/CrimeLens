@@ -140,8 +140,8 @@ export default function NetworkGraph({ caseData }) {
             ...edge.style,
 
             stroke: connected
-              ? "#3b82f6"
-              : "#52525b",
+              ? "var(--graph-edge-active)"
+              : "var(--graph-edge)",
 
             strokeWidth: connected
               ? 3
@@ -182,7 +182,7 @@ export default function NetworkGraph({ caseData }) {
         style: {
           ...edge.style,
 
-          stroke: "#52525b",
+          stroke: "var(--graph-edge)",
 
           strokeWidth: 2,
 
@@ -470,7 +470,7 @@ export default function NetworkGraph({ caseData }) {
             <Background
               gap={24}
               size={1}
-              color="#3f3f46"
+              color="var(--graph-grid)"
             />
 
             {/* MINIMAP */}
